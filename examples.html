@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversion Examples - HTML to Markdown Converter</title>
+    <meta name="description" content="Explore various HTML to Markdown conversion examples including tables, code blocks, lists, and complex layouts.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/splitting@1.0.6/dist/splitting.css">
+    <script src="https://unpkg.com/splitting@1.0.6/dist/splitting.min.js"></script>
+    
+    <style>
+        :root {
+            --bg-primary: #1a1a1a;
+            --bg-secondary: #0f0f0f;
+            --bg-tertiary: #2a2a2a;
+            --accent-primary: #f59e0b;
+            --accent-secondary: #d97706;
+            --text-primary: #f8f8f8;
+            --text-secondary: #a1a1aa;
+            --text-muted: #6b7280;
+            --border-color: #374151;
+            --success-color: #10b981;
+            --error-color: #ef4444;
+            --shadow-color: rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            padding: 0 2rem;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-weight: 600;
+            font-size: 1.25rem;
+            color: var(--accent-primary);
+        }
+
+        .nav-brand svg {
+            width: 32px;
+            height: 32px;
+            fill: currentColor;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--accent-primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 70px;
+            padding: 4rem 2rem 3rem;
+            text-align: center;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent-primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+
+        /* Examples Container */
+        .examples-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .example-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .example-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px var(--shadow-color);
+        }
+
+        .example-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .example-content {
+            padding: 1.5rem;
+        }
+
+        .example-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        .example-description {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .example-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .example-tag {
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .example-button {
+            background: var(--accent-primary);
+            color: var(--bg-primary);
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .example-button:hover {
+            background: var(--accent-secondary);
+            transform: translateY(-2px);
+        }
+
+        /* Interactive Demo */
+        .interactive-demo {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 3rem 0;
+        }
+
+        .demo-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .demo-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .demo-subtitle {
+            color: var(--text-secondary);
+        }
+
+        .demo-panels {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .demo-panel {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .demo-panel-header {
+            background: var(--bg-tertiary);
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .demo-panel-title {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .copy-demo-button {
+            background: none;
+            border: none;
+            color: var(--accent-primary);
+            cursor: pointer;
+            padding: 0.25rem;
+            border-radius: 4px;
+            transition: background 0.3s ease;
+        }
+
+        .copy-demo-button:hover {
+            background: rgba(245, 158, 11, 0.1);
+        }
+
+        .demo-code {
+            padding: 1.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            max-height: 300px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+        }
+
+        .demo-html {
+            color: #ff79c6;
+        }
+
+        .demo-markdown {
+            color: #8be9fd;
+        }
+
+        /* Tips Section */
+        .tips-section {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 3rem 0;
+        }
+
+        .tips-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+            text-align: center;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .tip-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+
+        .tip-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--accent-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .tip-icon svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--bg-primary);
+        }
+
+        .tip-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .tip-description {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .examples-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .demo-panels {
+                grid-template-columns: 1fr;
+            }
+
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-secondary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 2L2 7v10l10 5 10-5V7l-10-5zM12 4.09L20 8.91v6.18L12 19.91 4 15.09V8.91L12 4.09zM12 6L6 9.5v5L12 18l6-3.5v-5L12 6zm0 2.09L16.5 11 12 13.91 7.5 11 12 8.09z"/>
+                </svg>
+                HTML to Markdown
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Converter</a></li>
+                <li><a href="examples.html" class="active">Examples</a></li>
+                <li><a href="documentation.html">Documentation</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="fade-in-up">Conversion Examples</h1>
+            <p class="hero-subtitle fade-in-up">Explore various HTML to Markdown conversion scenarios with interactive examples and live demonstrations.</p>
+        </div>
+    </section>
+
+    <!-- Examples Container -->
+    <main class="examples-container">
+        <!-- Example Cards -->
+        <div class="examples-grid">
+            <div class="example-card fade-in-up" data-example="blog-post">
+                <img src="resources/example-1.png" alt="Blog Post Conversion" class="example-image">
+                <div class="example-content">
+                    <h3 class="example-title">Blog Post</h3>
+                    <p class="example-description">Convert a complete blog post with headings, paragraphs, links, and emphasis elements.</p>
+                    <div class="example-tags">
+                        <span class="example-tag">Headings</span>
+                        <span class="example-tag">Links</span>
+                        <span class="example-tag">Emphasis</span>
+                    </div>
+                    <button class="example-button" onclick="loadExample('blog-post')">Try This Example</button>
+                </div>
+            </div>
+
+            <div class="example-card fade-in-up" data-example="table">
+                <img src="resources/example-2.png" alt="Table Conversion" class="example-image">
+                <div class="example-content">
+                    <h3 class="example-title">Data Tables</h3>
+                    <p class="example-description">Transform complex HTML tables into clean Markdown table format with proper alignment.</p>
+                    <div class="example-tags">
+                        <span class="example-tag">Tables</span>
+                        <span class="example-tag">Data</span>
+                        <span class="example-tag">Alignment</span>
+                    </div>
+                    <button class="example-button" onclick="loadExample('table')">Try This Example</button>
+                </div>
+            </div>
+
+            <div class="example-card fade-in-up" data-example="code-block">
+                <img src="resources/example-3.png" alt="Code Block Conversion" class="example-image">
+                <div class="example-content">
+                    <h3 class="example-title">Code Blocks</h3>
+                    <p class="example-description">Convert syntax-highlighted code blocks with language-specific formatting.</p>
+                    <div class="example-tags">
+                        <span class="example-tag">Code</span>
+                        <span class="example-tag">Syntax</span>
+                        <span class="example-tag">Preformatted</span>
+                    </div>
+                    <button class="example-button" onclick="loadExample('code-block')">Try This Example</button>
+                </div>
+            </div>
+
+            <div class="example-card fade-in-up" data-example="list-complex">
+                <div class="example-content">
+                    <h3 class="example-title">Nested Lists</h3>
+                    <p class="example-description">Handle complex nested lists with mixed ordered and unordered items.</p>
+                    <div class="example-tags">
+                        <span class="example-tag">Lists</span>
+                        <span class="example-tag">Nested</span>
+                        <span class="example-tag">Hierarchy</span>
+                    </div>
+                    <button class="example-button" onclick="loadExample('list-complex')">Try This Example</button>
+                </div>
+            </div>
+
+            <div class="example-card fade-in-up" data-example="blockquote">
+                <div class="example-content">
+                    <h3 class="example-title">Blockquotes</h3>
+                    <p class="example-description">Convert blockquote elements with proper Markdown formatting and attribution.</p>
+                    <div class="example-tags">
+                        <span class="example-tag">Quotes</span>
+                        <span class="example-tag">Citation</span>
+                        <span class="example-tag">Formatting</span>
+                    </div>
+                    <button class="example-button" onclick="loadExample('blockquote')">Try This Example</button>
+                </div>
+            </div>
+
+            <div class="example-card fade-in-up" data-example="mixed-content">
+                <div class="example-content">
+                    <h3 class="example-title">Mixed Content</h3>
+                    <p class="example-description">Complex documents with multiple element types and nested structures.</p>
+                    <div class="example-tags">
+                        <span class="example-tag">Complex</span>
+                        <span class="example-tag">Mixed</span>
+                        <span class="example-tag">Document</span>
+                    </div>
+                    <button class="example-button" onclick="loadExample('mixed-content')">Try This Example</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Interactive Demo -->
+        <div class="interactive-demo fade-in-up">
+            <div class="demo-header">
+                <h2 class="demo-title">Live Conversion Demo</h2>
+                <p class="demo-subtitle">See how different HTML elements are converted to Markdown in real-time</p>
+            </div>
+            
+            <div class="demo-panels">
+                <div class="demo-panel">
+                    <div class="demo-panel-header">
+                        <span class="demo-panel-title">HTML Input</span>
+                        <button class="copy-demo-button" onclick="copyDemoHTML()" title="Copy HTML">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="demo-code demo-html" id="demo-html">
+&lt;h1&gt;Sample Blog Post&lt;/h1&gt;
+&lt;p&gt;Welcome to this &lt;strong&gt;amazing&lt;/strong&gt; blog post about HTML to Markdown conversion.&lt;/p&gt;
+
+&lt;h2&gt;Key Features&lt;/h2&gt;
+&lt;ul&gt;
+    &lt;li&gt;Real-time conversion&lt;/li&gt;
+    &lt;li&gt;Syntax highlighting&lt;/li&gt;
+    &lt;li&gt;Export functionality&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;blockquote&gt;
+    &lt;p&gt;This is a sample quote to demonstrate blockquote conversion.&lt;/p&gt;
+&lt;/blockquote&gt;
+
+&lt;p&gt;Visit &lt;a href="https://example.com"&gt;our website&lt;/a&gt; for more information.&lt;/p&gt;
+                    </div>
+                </div>
+                
+                <div class="demo-panel">
+                    <div class="demo-panel-header">
+                        <span class="demo-panel-title">Markdown Output</span>
+                        <button class="copy-demo-button" onclick="copyDemoMarkdown()" title="Copy Markdown">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="demo-code demo-markdown" id="demo-markdown">
+# Sample Blog Post
+
+Welcome to this **amazing** blog post about HTML to Markdown conversion.
+
+## Key Features
+
+- Real-time conversion
+- Syntax highlighting  
+- Export functionality
+
+> This is a sample quote to demonstrate blockquote conversion.
+
+Visit [our website](https://example.com) for more information.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tips Section -->
+        <div class="tips-section fade-in-up">
+            <h2 class="tips-title">Conversion Tips & Best Practices</h2>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,16.5L6.5,12L7.91,10.59L11,13.67L16.59,8.09L18,9.5L11,16.5Z"/>
+                        </svg>
+                    </div>
+                    <h3 class="tip-title">Clean HTML Input</h3>
+                    <p class="tip-description">Start with well-formed, semantic HTML for the best conversion results. Avoid inline styles and unnecessary divs.</p>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M12,6A6,6 0 0,0 6,12A6,6 0 0,0 12,18A6,6 0 0,0 18,12A6,6 0 0,0 12,6M12,8A4,4 0 0,1 16,12A4,4 0 0,1 12,16A4,4 0 0,1 8,12A4,4 0 0,1 12,8Z"/>
+                        </svg>
+                    </div>
+                    <h3 class="tip-title">Test Complex Cases</h3>
+                    <p class="tip-description">Use the examples above to test edge cases like nested lists, complex tables, and mixed content scenarios.</p>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M17,7H22V17H17V19A1,1 0 0,0 18,20H20V22H17.5C16.95,22 16,21.55 16,21C16,21.55 15.05,22 14.5,22H12V20H14A1,1 0 0,0 15,19V5A1,1 0 0,0 14,4H12V2H14.5C15.05,2 16,2.45 16,3C16,2.45 16.95,2 17.5,2H20V4H18A1,1 0 0,0 17,5V7M2,7H13V9H4V15H13V17H2V7M20,9H17V15H20V9M8.5,12A0.5,0.5 0 0,1 9,12.5A0.5,0.5 0 0,1 8.5,13A0.5,0.5 0 0,1 8,12.5A0.5,0.5 0 0,1 8.5,12Z"/>
+                        </svg>
+                    </div>
+                    <h3 class="tip-title">Customize Output</h3>
+                    <p class="tip-description">Adjust conversion options like header styles, list markers, and code block formatting to match your preferences.</p>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M16,4C18.11,4 19.8,5.69 19.8,7.8C19.8,8.81 19.39,9.73 18.72,10.39L18.72,10.39C18.68,10.43 18.64,10.47 18.6,10.5L12,17.1L5.4,10.5C5.36,10.47 5.32,10.43 5.28,10.39C4.61,9.73 4.2,8.81 4.2,7.8C4.2,5.69 5.89,4 8,4C9.26,4 10.39,4.64 11,5.5C11.61,4.64 12.74,4 14,4C15.26,4 16.39,4.64 17,5.5C17.61,4.64 18.74,4 20,4C22.11,4 23.8,5.69 23.8,7.8C23.8,8.81 23.39,9.73 22.72,10.39L22.72,10.39C22.68,10.43 22.64,10.47 22.6,10.5L16,17.1L9.4,10.5C9.36,10.47 9.32,10.43 9.28,10.39C8.61,9.73 8.2,8.81 8.2,7.8C8.2,5.69 9.89,4 12,4C13.26,4 14.39,4.64 15,5.5C15.61,4.64 16.74,4 18,4Z"/>
+                        </svg>
+                    </div>
+                    <h3 class="tip-title">Verify Results</h3>
+                    <p class="tip-description">Always review the converted Markdown output, especially for complex documents with nested elements or special formatting.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2024 HTML to Markdown Converter. Built with modern web technologies for developers and content creators.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="main.js"></script>
+    <script>
+        // Example data
+        const examples = {
+            'blog-post': {
+                html: `<article>
+    <h1>My Amazing Blog Post</h1>
+    <p>This is a <strong>sample blog post</strong> with various HTML elements to demonstrate conversion.</p>
+    
+    <h2>Introduction</h2>
+    <p>Here's some introductory text with <em>emphasis</em> and <strong>bold formatting</strong>.</p>
+    
+    <ul>
+        <li>First feature</li>
+        <li>Second feature</li>
+        <li>Third feature</li>
+    </ul>
+    
+    <p>Check out <a href="https://example.com">this link</a> for more information.</p>
+    
+    <blockquote>
+        <p>This is a sample quote to demonstrate blockquote conversion.</p>
+    </blockquote>
+</article>`,
+                markdown: `# My Amazing Blog Post
+
+This is a **sample blog post** with various HTML elements to demonstrate conversion.
+
+## Introduction
+
+Here's some introductory text with _emphasis_ and **bold formatting**.
+
+- First feature
+- Second feature
+- Third feature
+
+Check out [this link](https://example.com) for more information.
+
+> This is a sample quote to demonstrate blockquote conversion.`
+            },
+            
+            'table': {
+                html: `<table border="1">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>City</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>John Doe</td>
+            <td>30</td>
+            <td>New York</td>
+        </tr>
+        <tr>
+            <td>Jane Smith</td>
+            <td>25</td>
+            <td>London</td>
+        </tr>
+        <tr>
+            <td>Bob Johnson</td>
+            <td>35</td>
+            <td>Tokyo</td>
+        </tr>
+    </tbody>
+</table>`,
+                markdown: `| Name | Age | City |
+|------|-----|------|
+| John Doe | 30 | New York |
+| Jane Smith | 25 | London |
+| Bob Johnson | 35 | Tokyo |`
+            },
+            
+            'code-block': {
+                html: `<div>
+    <h2>JavaScript Function Example</h2>
+    <pre><code class="language-javascript">function calculateSum(a, b) {
+    // Calculate the sum of two numbers
+    const result = a + b;
+    
+    // Return the result
+    return result;
+}
+
+// Usage example
+const sum = calculateSum(5, 3);
+console.log(\`The sum is: \${sum}\`); // Output: The sum is: 8</code></pre>
+    
+    <p>This function demonstrates proper code documentation and error handling.</p>
+</div>`,
+                markdown: `## JavaScript Function Example
+
+\`\`\`javascript
+function calculateSum(a, b) {
+    // Calculate the sum of two numbers
+    const result = a + b;
+    
+    // Return the result
+    return result;
+}
+
+// Usage example
+const sum = calculateSum(5, 3);
+console.log(\`The sum is: \${sum}\`); // Output: The sum is: 8
+\`\`\`
+
+This function demonstrates proper code documentation and error handling.`
+            },
+            
+            'list-complex': {
+                html: `<div>
+    <h2>Project Structure</h2>
+    <ul>
+        <li>src/
+            <ul>
+                <li>components/
+                    <ul>
+                        <li>Header.js</li>
+                        <li>Footer.js</li>
+                        <li>Button.js</li>
+                    </ul>
+                </li>
+                <li>pages/
+                    <ul>
+                        <li>Home.js</li>
+                        <li>About.js</li>
+                    </ul>
+                </li>
+                <li>utils/
+                    <ul>
+                        <li>helpers.js</li>
+                        <li>constants.js</li>
+                    </ul>
+                </li>
+            </ul>
+        </li>
+        <li>public/
+            <ul>
+                <li>index.html</li>
+                <li>favicon.ico</li>
+            </ul>
+        </li>
+        <li>package.json</li>
+        <li>README.md</li>
+    </ul>
+</div>`,
+                markdown: `## Project Structure
+
+- src/
+    - components/
+        - Header.js
+        - Footer.js
+        - Button.js
+    - pages/
+        - Home.js
+        - About.js
+    - utils/
+        - helpers.js
+        - constants.js
+- public/
+    - index.html
+    - favicon.ico
+- package.json
+- README.md`
+            },
+            
+            'blockquote': {
+                html: `<article>
+    <h1>Famous Quotes</h1>
+    
+    <blockquote>
+        <p>"The only way to do great work is to love what you do."</p>
+        <footer>— Steve Jobs</footer>
+    </blockquote>
+    
+    <p>This quote emphasizes the importance of passion in achieving excellence.</p>
+    
+    <blockquote>
+        <p>"Innovation distinguishes between a leader and a follower."</p>
+        <footer>— Steve Jobs</footer>
+    </blockquote>
+    
+    <p>Both quotes highlight key principles for success in technology and business.</p>
+</article>`,
+                markdown: `# Famous Quotes
+
+> "The only way to do great work is to love what you do."
+> — Steve Jobs
+
+This quote emphasizes the importance of passion in achieving excellence.
+
+> "Innovation distinguishes between a leader and a follower."
+> — Steve Jobs
+
+Both quotes highlight key principles for success in technology and business.`
+            },
+            
+            'mixed-content': {
+                html: `<!DOCTYPE html>
+<html>
+<head>
+    <title>Complex Document Example</title>
+</head>
+<body>
+    <header>
+        <h1>Technical Documentation</h1>
+        <nav>
+            <a href="#intro">Introduction</a>
+            <a href="#setup">Setup</a>
+            <a href="#usage">Usage</a>
+        </nav>
+    </header>
+    
+    <main>
+        <section id="intro">
+            <h2>Introduction</h2>
+            <p>This document demonstrates <strong>complex HTML structures</strong> and their Markdown equivalents.</p>
+            
+            <h3>Key Concepts</h3>
+            <ol>
+                <li>Semantic HTML</li>
+                <li>Accessibility</li>
+                <li>Performance</li>
+            </ol>
+        </section>
+        
+        <section id="setup">
+            <h2>Setup Instructions</h2>
+            <p>Follow these steps to get started:</p>
+            
+            <pre><code class="language-bash">npm install html-to-markdown
+npm run build</code></pre>
+            
+            <table>
+                <tr>
+                    <th>Package</th>
+                    <th>Version</th>
+                    <th>Purpose</th>
+                </tr>
+                <tr>
+                    <td>turndown</td>
+                    <td>7.1.3</td>
+                    <td>HTML to Markdown conversion</td>
+                </tr>
+                <tr>
+                    <td>prism</td>
+                    <td>1.29.0</td>
+                    <td>Syntax highlighting</td>
+                </tr>
+            </table>
+        </section>
+        
+        <section id="usage">
+            <h2>Usage Examples</h2>
+            <blockquote>
+                <p>Always test your conversions with real-world examples to ensure accuracy.</p>
+            </blockquote>
+            
+            <p>For more information, visit <a href="https://example.com">our documentation</a>.</p>
+        </section>
+    </main>
+    
+    <footer>
+        <p>&copy; 2024 Example Company. All rights reserved.</p>
+    </footer>
+</body>
+</html>`,
+                markdown: `# Technical Documentation
+
+## Introduction
+
+This document demonstrates **complex HTML structures** and their Markdown equivalents.
+
+### Key Concepts
+
+1. Semantic HTML
+2. Accessibility
+3. Performance
+
+## Setup Instructions
+
+Follow these steps to get started:
+
+\`\`\`bash
+npm install html-to-markdown
+npm run build
+\`\`\`
+
+| Package | Version | Purpose |
+|---------|---------|---------|
+| turndown | 7.1.3 | HTML to Markdown conversion |
+| prism | 1.29.0 | Syntax highlighting |
+
+## Usage Examples
+
+> Always test your conversions with real-world examples to ensure accuracy.
+
+For more information, visit [our documentation](https://example.com).
+
+---
+
+© 2024 Example Company. All rights reserved.`
+            }
+        };
+
+        // Load example function
+        function loadExample(exampleType) {
+            if (examples[exampleType]) {
+                // Store the example in localStorage to pass to the main converter
+                localStorage.setItem('htmlExample', examples[exampleType].html);
+                // Navigate to the main converter
+                window.location.href = 'index.html';
+            }
+        }
+
+        // Copy demo functions
+        function copyDemoHTML() {
+            const htmlContent = document.getElementById('demo-html').textContent;
+            navigator.clipboard.writeText(htmlContent).then(() => {
+                showCopyFeedback('HTML copied to clipboard!');
+            });
+        }
+
+        function copyDemoMarkdown() {
+            const markdownContent = document.getElementById('demo-markdown').textContent;
+            navigator.clipboard.writeText(markdownContent).then(() => {
+                showCopyFeedback('Markdown copied to clipboard!');
+            });
+        }
+
+        function showCopyFeedback(message) {
+            const feedback = document.createElement('div');
+            feedback.textContent = message;
+            feedback.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: var(--success-color);
+                color: white;
+                padding: 1rem 2rem;
+                border-radius: 8px;
+                z-index: 10000;
+                font-weight: 600;
+            `;
+            document.body.appendChild(feedback);
+            
+            setTimeout(() => {
+                feedback.remove();
+            }, 2000);
+        }
+
+        // Initialize animations
+        document.addEventListener('DOMContentLoaded', function() {
+            anime({
+                targets: '.fade-in-up',
+                opacity: [0, 1],
+                translateY: [30, 0],
+                duration: 800,
+                delay: anime.stagger(200),
+                easing: 'easeOutQuart'
+            });
+
+            // Add hover animations to example cards
+            document.querySelectorAll('.example-card').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    anime({
+                        targets: this,
+                        scale: 1.02,
+                        duration: 300,
+                        easing: 'easeOutQuart'
+                    });
+                });
+
+                card.addEventListener('mouseleave', function() {
+                    anime({
+                        targets: this,
+                        scale: 1,
+                        duration: 300,
+                        easing: 'easeOutQuart'
+                    });
+                });
+            });
+
+            // Check if there's an example to load from localStorage
+            const htmlExample = localStorage.getItem('htmlExample');
+            if (htmlExample) {
+                // Clear the stored example
+                localStorage.removeItem('htmlExample');
+                // You could add logic here to highlight the corresponding example card
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Indexing API - URL Indexing Tool</title>
+    <meta name="description" content="Tool untuk mengindex URL blog ke Google menggunakan Google Indexing API dengan GitHub Actions">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    
+    <style>
+        :root {
+            --bg-primary: #1a1a1a;
+            --bg-secondary: #0f0f0f;
+            --bg-tertiary: #2a2a2a;
+            --accent-primary: #f59e0b;
+            --accent-secondary: #d97706;
+            --text-primary: #f8f8f8;
+            --text-secondary: #a1a1aa;
+            --text-muted: #6b7280;
+            --border-color: #374151;
+            --success-color: #10b981;
+            --error-color: #ef4444;
+            --warning-color: #f59e0b;
+            --shadow-color: rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            padding: 0 2rem;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-weight: 600;
+            font-size: 1.25rem;
+            color: var(--accent-primary);
+        }
+
+        .nav-brand svg {
+            width: 32px;
+            height: 32px;
+            fill: currentColor;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 70px;
+            padding: 4rem 2rem 3rem;
+            text-align: center;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent-primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        /* Form Section */
+        .form-section {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+        }
+
+        .file-upload {
+            position: relative;
+            display: block;
+            width: 100%;
+            padding: 2rem;
+            background: var(--bg-primary);
+            border: 2px dashed var(--border-color);
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .file-upload:hover {
+            border-color: var(--accent-primary);
+            background: rgba(245, 158, 11, 0.05);
+        }
+
+        .file-upload.dragover {
+            border-color: var(--success-color);
+            background: rgba(16, 185, 129, 0.05);
+        }
+
+        .file-upload input[type="file"] {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .upload-icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 1rem;
+            fill: var(--text-secondary);
+        }
+
+        .upload-text {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .upload-hint {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+        }
+
+        .file-info {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            display: none;
+        }
+
+        .file-info.show {
+            display: block;
+        }
+
+        .file-name {
+            color: var(--success-color);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .file-content {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            max-height: 100px;
+            overflow-y: auto;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 1rem 2rem;
+            background: var(--accent-primary);
+            color: var(--bg-primary);
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .submit-button:hover {
+            background: var(--accent-secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(245, 158, 11, 0.3);
+        }
+
+        .submit-button:disabled {
+            background: var(--text-muted);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Information Section */
+        .info-section {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+
+        .info-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-card:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--accent-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-content {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .info-content ul {
+            margin: 1rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .info-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        .warning-box {
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid var(--warning-color);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .warning-title {
+            color: var(--warning-color);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Status Panel */
+        .status-panel {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-top: 2rem;
+            display: none;
+        }
+
+        .status-panel.show {
+            display: block;
+        }
+
+        .status-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .status-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .status-indicator {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-processing {
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--warning-color);
+        }
+
+        .status-success {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--success-color);
+        }
+
+        .status-error {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--error-color);
+        }
+
+        .url-list {
+            max-height: 300px;
+            overflow-y: auto;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .url-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .url-item:last-child {
+            border-bottom: none;
+        }
+
+        .url-text {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            flex: 1;
+            margin-right: 1rem;
+        }
+
+        .url-status {
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .url-status.indexed {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--success-color);
+        }
+
+        .url-status.failed {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--error-color);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .main-container {
+                padding: 1rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .spin {
+            animation: spin 1s linear infinite;
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-secondary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 2L2 7v10l10 5 10-5V7l-10-5zM12 4.09L20 8.91v6.18L12 19.91 4 15.09V8.91L12 4.09zM12 6L6 9.5v5L12 18l6-3.5v-5L12 6zm0 2.09L16.5 11 12 13.91 7.5 11 12 8.09z"/>
+                </svg>
+                Google Indexing API
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="fade-in-up">Bulk Google Indexing API Tool</h1>
+            <p class="hero-subtitle fade-in-up">Index URL blog Anda ke Google secara otomatis menggunakan Google Indexing API Support 200 URL/hari</p>
+        </div>
+    </section>
+
+    <!-- Main Container -->
+    <main class="main-container">
+        <div class="content-grid">
+            <!-- Form Section -->
+            <div class="form-section fade-in-up">
+                <h2 class="section-title">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M13,3V9H21V3M13,21H21V11H13M3,21H11V15H3M3,13H11V3H3V13Z"/>
+                    </svg>
+                    Form Indexing
+                </h2>
+
+                <form id="indexing-form">
+                    <div class="form-group">
+                        <label class="form-label" for="url-input">URL Blog/Website</label>
+                        <input type="url" id="url-input" class="form-input" placeholder="https://example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="url-list">Daftar URL yang akan diindex</label>
+                        <textarea id="url-list" class="form-input" rows="6" placeholder="Masukkan URL yang akan diindex, satu URL per baris..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">File Kredensial JSON</label>
+                        <div class="file-upload" id="file-upload">
+                            <input type="file" id="credential-file" accept=".json" required>
+                            <svg class="upload-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z"/>
+                            </svg>
+                            <div class="upload-text">Klik untuk upload file kredensial JSON</div>
+                            <div class="upload-hint">File harus berformat JSON dari Google Cloud Console</div>
+                        </div>
+                        <div class="file-info" id="file-info">
+                            <div class="file-name" id="file-name"></div>
+                            <div class="file-content" id="file-content"></div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-button" id="submit-button">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M2,21L23,12L2,3V10L17,12L2,14V21Z"/>
+                        </svg>
+                        <span id="button-text">Submit untuk Indexing</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Information Section -->
+            
+            <div class="info-section fade-in-up">
+            <div class="info-card">
+                    <h3 class="info-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12,2L13.09,8.26L22,9L14.74,14.74L16.18,21.82L12,19L7.82,21.82L9.26,14.74L2,9L10.91,8.26L12,2Z"/>
+                        </svg>
+                        Persyaratan Penting
+                    </h3>
+                    <div class="info-content">
+                        <div class="warning-box">
+                            <div class="warning-title">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12,2L13.09,8.26L22,9L14.74,14.74L16.18,21.82L12,19L7.82,21.82L9.26,14.74L2,9L10.91,8.26L12,2Z"/>
+                                </svg>
+                                Penting!
+                            </div>
+                            <ul>
+                                <li>Akun Gmail yang membuat kredensial JSON harus sama dengan akun Google Search Console</li>
+                                <li>Website harus sudah diverifikasi di Google Search Console</li>
+                                <li>Google Indexing API harus sudah diaktifkan di Google Cloud Console</li>
+                                <li>Maksimal 200 URL per hari untuk indexing</li>
+                                <li><a href="#panduan" style="color: var(--accent-primary);">Panduan lengkap klik disini</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+
+                
+
+                <div class="info-card">
+                    <h3 class="info-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M13,3V9H21V3M13,21H21V11H13M3,21H11V15H3M3,13H11V3H3V13Z"/>
+                        </svg>
+                        Support
+                    </h3>
+                    <div class="info-content">
+                       <center><img src="https://gkey.pages.dev/assets/saweria.png" alt="qr saweria" width="50%"></center>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="panduan"></div>
+<h2 class="section-title">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M13,14H11V10H13M13,18H11V16H13M1,21H23L12,2L1,21Z"/>
+                    </svg>
+                    Informasi & Panduan
+                </h2>
+
+                <div class="info-card">
+                    <h3 class="info-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M11,16.5L6.5,12L7.91,10.59L11,13.67L16.59,8.09L18,9.5L11,16.5Z"/>
+                        </svg>
+                        Cara Penggunaan
+                    </h3>
+                    <div class="info-content">
+                        <ol>
+                            <li><strong>Siapkan File Kredensial:</strong> Buat service account di Google Cloud Console dan download file JSON</li>
+                            <li><strong>Verifikasi Website:</strong> Pastikan website sudah diverifikasi di Google Search Console</li>
+                            <li><strong>Aktifkan Indexing API:</strong> Aktifkan Google Indexing API di Google Cloud Console</li>
+                            <li><strong>Upload Kredensial:</strong> Upload file JSON kredensial ke form ini</li>
+                            <li><strong>Masukkan URL:</strong> Masukkan URL website dan daftar URL yang akan diindex</li>
+                            <li><strong>Submit:</strong> Klik submit untuk memulai proses indexing otomatis</li>
+                        </ol>
+                    </div>
+                </div>        
+<div class="info-card">
+                    <h3 class="info-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M13,3V9H21V3M13,21H21V11H13M3,21H11V15H3M3,13H11V3H3V13Z"/>
+                        </svg>
+                        Langkah Setup Service Account
+                    </h3>
+                    <div class="info-content">
+                        <ol>
+                            <li>Buka <a href="https://console.cloud.google.com" target="_blank" style="color: var(--accent-primary);">Google Cloud Console</a></li>
+                            <li>Buat project baru atau pilih project yang ada</li>
+                            <li>Buka <a href="https://console.cloud.google.com/iam-admin/serviceaccounts" target="_blank" style="color: var(--accent-primary);">Halaman Service Account</a></li>
+                            <li>Aktifkan "Google Indexing API" di API Library</li>
+                            <li>Buat Service Account di IAM & Admin</li>
+                            <li>Masuk ke Google Search Console</li>
+                            <li>Pilih property website, tambahkan email service account sebagai "Owner"</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="info-card">
+                    <h3 class="info-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M13,3V9H21V3M13,21H21V11H13M3,21H11V15H3M3,13H11V3H3V13Z"/>
+                        </svg>
+                        Membuat JSON Key (WAJIB)
+                    </h3>
+                    <div class="info-content">
+                        <ol>
+                            <li>Di daftar Service Account → klik akun yang baru dibuat</li>
+                            <li>Masuk tab Keys</li>
+                            <li>Klik Add Key → Create new key</li>
+                            <li>Pilih JSON</li>
+                            <li>Download file → indexing-api.json</li>
+                            <li>Download file JSON kredensial</li>
+                            <li>Upload ke tool ini saat melakukan indexing</li>
+                            <li>*File JSON Anda tidak tersimpan di tool ini, digunakan hanya saat proses indexing, Anda menutup website ini file JSON auto hilang</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="info-card">
+    <h3 class="info-title">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M13,3V9H21V3M13,21H21V11H13M3,21H11V15H3M3,13H11V3H3V13Z"/>
+        </svg>
+        FAQs
+    </h3>
+    <div class="info-content">
+        <ol>
+            <li><strong>Apa itu Google Indexing API?</strong><br>API resmi Google untuk mengirimkan permintaan pengindeksan URL yang diperbarui atau baru.</li>
+
+            <li><strong>Mengapa saya harus memakai Indexing API?</strong><br>Lebih cepat terindeks dibanding menunggu crawl natural, cocok untuk artikel baru atau update besar.</li>
+
+            <li><strong>Apakah wajib memakai file JSON Google Cloud?</strong><br>Iya. Indexing API hanya bekerja menggunakan autentikasi Service Account berbasis JSON.</li>
+
+            <li><strong>Bagaimana cara mendapatkan file JSON?</strong><br>Buat Service Account → buka tab <em>Keys</em> → <em>Add Key</em> → <em>Create new key</em> → pilih <strong>JSON</strong>.</li>
+
+            <li><strong>Apakah Service Account perlu izin tambahan?</strong><br>Iya. Email service account harus ditambahkan sebagai <strong>Owner</strong> di Google Search Console.</li>
+
+            <li><strong>Apakah file JSON aman?</strong><br>File hanya digunakan saat proses indexing dan <strong>tidak disimpan permanen</strong>. Setelah halaman ini ditutup, file hilang otomatis.</li>
+
+            <li><strong>Apakah Indexing API hanya untuk Job Posting?</strong><br>Secara resmi iya, tetapi banyak webmaster menggunakannya untuk URL umum — gunakan secara wajar.</li>
+
+            <li><strong>Berapa limit request per hari?</strong><br>Biasanya ±200 permintaan/hari untuk setiap project Google Cloud.</li>
+
+            <li><strong>Apa yang harus saya index?</strong><br>URL artikel baru, URL artikel yang di-update, dan sitemap utama.</li>
+
+            <li><strong>Apakah ini mempercepat ranking?</strong><br>Tidak langsung. Indexing API hanya mempercepat <em>discovery</em>, bukan kualitas ranking.</li>
+        </ol>
+    </div>
+</div>
+
+        <!-- Status Panel -->
+        <div class="status-panel" id="status-panel">
+            <div class="status-header">
+                <h3 class="status-title">Status Indexing</h3>
+                <div class="status-indicator" id="status-indicator">Processing</div>
+            </div>
+            <div class="url-list" id="url-list-status">
+                <!-- URL status items will be populated here -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2024 Bulk Google Indexing API Tool. Built with modern web technologies for SEO optimization.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="main.js"></script>
+    <script>
+        // Initialize animations
+        document.addEventListener('DOMContentLoaded', function() {
+            anime({
+                targets: '.fade-in-up',
+                opacity: [0, 1],
+                translateY: [30, 0],
+                duration: 800,
+                delay: anime.stagger(200),
+                easing: 'easeOutQuart'
+            });
+        });
+    </script>
+</body>
+</html>

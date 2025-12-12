@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentation - HTML to Markdown Converter</title>
+    <meta name="description" content="Complete documentation for HTML to Markdown conversion including syntax mapping, configuration options, and best practices.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/splitting@1.0.6/dist/splitting.css">
+    <script src="https://unpkg.com/splitting@1.0.6/dist/splitting.min.js"></script>
+    
+    <style>
+        :root {
+            --bg-primary: #1a1a1a;
+            --bg-secondary: #0f0f0f;
+            --bg-tertiary: #2a2a2a;
+            --accent-primary: #f59e0b;
+            --accent-secondary: #d97706;
+            --text-primary: #f8f8f8;
+            --text-secondary: #a1a1aa;
+            --text-muted: #6b7280;
+            --border-color: #374151;
+            --success-color: #10b981;
+            --error-color: #ef4444;
+            --shadow-color: rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            padding: 0 2rem;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-weight: 600;
+            font-size: 1.25rem;
+            color: var(--accent-primary);
+        }
+
+        .nav-brand svg {
+            width: 32px;
+            height: 32px;
+            fill: currentColor;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--accent-primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 70px;
+            padding: 4rem 2rem 3rem;
+            text-align: center;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent-primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+
+        /* Documentation Container */
+        .docs-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 3rem;
+        }
+
+        /* Sidebar Navigation */
+        .docs-sidebar {
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .sidebar-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .sidebar-nav {
+            list-style: none;
+        }
+
+        .sidebar-nav li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: block;
+            padding: 0.5rem 0;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            padding-left: 0.5rem;
+        }
+
+        .sidebar-nav a:hover, .sidebar-nav a.active {
+            color: var(--accent-primary);
+            background: rgba(245, 158, 11, 0.1);
+        }
+
+        /* Main Content */
+        .docs-content {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+
+        .docs-section {
+            margin-bottom: 3rem;
+        }
+
+        .docs-section h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            border-bottom: 2px solid var(--accent-primary);
+            padding-bottom: 0.5rem;
+        }
+
+        .docs-section h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 2rem 0 1rem 0;
+            color: var(--text-primary);
+        }
+
+        .docs-section h4 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 1.5rem 0 0.75rem 0;
+            color: var(--accent-primary);
+        }
+
+        .docs-section p {
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .docs-section ul, .docs-section ol {
+            margin: 1rem 0;
+            padding-left: 2rem;
+            color: var(--text-secondary);
+        }
+
+        .docs-section li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Code Blocks */
+        .code-block {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            overflow: hidden;
+        }
+
+        .code-header {
+            background: var(--bg-tertiary);
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .code-language {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        .copy-button {
+            background: none;
+            border: none;
+            color: var(--accent-primary);
+            cursor: pointer;
+            padding: 0.25rem;
+            border-radius: 4px;
+            transition: background 0.3s ease;
+        }
+
+        .copy-button:hover {
+            background: rgba(245, 158, 11, 0.1);
+        }
+
+        .code-content {
+            padding: 1.5rem;
+            font-family: 'JetBrains Mono', 'Fira Code', monospace;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+
+        /* Comparison Tables */
+        .comparison-table {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            margin: 1.5rem 0;
+        }
+
+        .comparison-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .comparison-table th {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            font-weight: 600;
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .comparison-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: top;
+        }
+
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .html-example {
+            color: #ff79c6;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+        }
+
+        .markdown-example {
+            color: #8be9fd;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+        }
+
+        /* Configuration Cards */
+        .config-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .config-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+
+        .config-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--accent-primary);
+        }
+
+        .config-description {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .config-options {
+            list-style: none;
+            padding: 0;
+        }
+
+        .config-options li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .config-options li:last-child {
+            border-bottom: none;
+        }
+
+        .config-options code {
+            background: var(--bg-secondary);
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            color: var(--accent-primary);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+        }
+
+        /* Alert Boxes */
+        .alert {
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            border-left: 4px solid;
+        }
+
+        .alert-info {
+            background: rgba(59, 130, 246, 0.1);
+            border-color: #3b82f6;
+            color: var(--text-secondary);
+        }
+
+        .alert-warning {
+            background: rgba(245, 158, 11, 0.1);
+            border-color: var(--accent-primary);
+            color: var(--text-secondary);
+        }
+
+        .alert-success {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: var(--success-color);
+            color: var(--text-secondary);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 4rem;
+            grid-column: 1 / -1;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .docs-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .docs-sidebar {
+                position: static;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .docs-content {
+                padding: 1.5rem;
+            }
+
+            .comparison-table {
+                overflow-x: auto;
+            }
+
+            .config-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-secondary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 2L2 7v10l10 5 10-5V7l-10-5zM12 4.09L20 8.91v6.18L12 19.91 4 15.09V8.91L12 4.09zM12 6L6 9.5v5L12 18l6-3.5v-5L12 6zm0 2.09L16.5 11 12 13.91 7.5 11 12 8.09z"/>
+                </svg>
+                HTML to Markdown
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Converter</a></li>
+                <li><a href="examples.html">Examples</a></li>
+                <li><a href="documentation.html" class="active">Documentation</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="fade-in-up">Documentation</h1>
+            <p class="hero-subtitle fade-in-up">Complete guide to HTML to Markdown conversion with syntax mapping, configuration options, and best practices.</p>
+        </div>
+    </section>
+
+    <!-- Documentation Container -->
+    <div class="docs-container">
+        <!-- Sidebar Navigation -->
+        <aside class="docs-sidebar fade-in-up">
+            <h3 class="sidebar-title">Table of Contents</h3>
+            <ul class="sidebar-nav">
+                <li><a href="#getting-started" class="active">Getting Started</a></li>
+                <li><a href="#syntax-mapping">Syntax Mapping</a></li>
+                <li><a href="#configuration">Configuration</a></li>
+                <li><a href="#advanced-usage">Advanced Usage</a></li>
+                <li><a href="#best-practices">Best Practices</a></li>
+                <li><a href="#troubleshooting">Troubleshooting</a></li>
+                <li><a href="#api-reference">API Reference</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="docs-content fade-in-up">
+            <!-- Getting Started -->
+            <section id="getting-started" class="docs-section">
+                <h2>Getting Started</h2>
+                <p>Welcome to the HTML to Markdown Converter documentation. This tool provides a comprehensive solution for converting HTML content to clean, readable Markdown format.</p>
+                
+                <h3>What is HTML to Markdown Conversion?</h3>
+                <p>HTML to Markdown conversion is the process of transforming HTML markup into Markdown syntax. This is useful for:</p>
+                <ul>
+                    <li>Migrating content from web pages to documentation systems</li>
+                    <li>Converting rich text to plain text formats</li>
+                    <li>Preparing content for static site generators</li>
+                    <li>Creating clean, readable text from HTML sources</li>
+                </ul>
+
+                <div class="alert alert-info">
+                    <strong>Note:</strong> This converter uses the Turndown.js library under the hood, which is the most popular and reliable HTML to Markdown conversion library available.
+                </div>
+
+                <h3>Quick Start</h3>
+                <p>To get started with the converter:</p>
+                <ol>
+                    <li>Navigate to the <a href="index.html">main converter page</a></li>
+                    <li>Paste your HTML content into the left panel</li>
+                    <li>Watch the real-time Markdown conversion in the right panel</li>
+                    <li>Copy or download the converted Markdown</li>
+                </ol>
+            </section>
+
+            <!-- Syntax Mapping -->
+            <section id="syntax-mapping" class="docs-section">
+                <h2>Syntax Mapping</h2>
+                <p>Understanding how HTML elements map to Markdown syntax is crucial for effective conversion. Here's a comprehensive reference:</p>
+
+                <h3>Text Formatting</h3>
+                <div class="comparison-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>HTML</th>
+                                <th>Markdown</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="html-example">&lt;strong&gt;Bold&lt;/strong&gt;</td>
+                                <td class="markdown-example">**Bold**</td>
+                                <td>Strong emphasis (bold)</td>
+                            </tr>
+                            <tr>
+                                <td class="html-example">&lt;em&gt;Italic&lt;/em&gt;</td>
+                                <td class="markdown-example">*Italic*</td>
+                                <td>Emphasis (italic)</td>
+                            </tr>
+                            <tr>
+                                <td class="html-example">&lt;del&gt;Deleted&lt;/del&gt;</td>
+                                <td class="markdown-example">~~Deleted~~</td>
+                                <td>Strikethrough text</td>
+                            </tr>
+                            <tr>
+                                <td class="html-example">&lt;code&gt;code&lt;/code&gt;</td>
+                                <td class="markdown-example">`code`</td>
+                                <td>Inline code</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Headings</h3>
+                <div class="comparison-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>HTML</th>
+                                <th>Markdown (ATX)</th>
+                                <th>Markdown (Setext)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="html-example">&lt;h1&gt;Heading 1&lt;/h1&gt;</td>
+                                <td class="markdown-example"># Heading 1</td>
+                                <td class="markdown-example">Heading 1<br>=========</td>
+                            </tr>
+                            <tr>
+                                <td class="html-example">&lt;h2&gt;Heading 2&lt;/h2&gt;</td>
+                                <td class="markdown-example">## Heading 2</td>
+                                <td class="markdown-example">Heading 2<br>---------</td>
+                            </tr>
+                            <tr>
+                                <td class="html-example">&lt;h3&gt;Heading 3&lt;/h3&gt;</td>
+                                <td class="markdown-example">### Heading 3</td>
+                                <td class="markdown-example">### Heading 3</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Lists</h3>
+                <div class="comparison-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>HTML</th>
+                                <th>Markdown</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="html-example">&lt;ul&gt;&lt;li&gt;Item&lt;/li&gt;&lt;/ul&gt;</td>
+                                <td class="markdown-example">- Item</td>
+                                <td>Unordered list</td>
+                            </tr>
+                            <tr>
+                                <td class="html-example">&lt;ol&gt;&lt;li&gt;Item&lt;/li&gt;&lt;/ol&gt;</td>
+                                <td class="markdown-example">1. Item</td>
+                                <td>Ordered list</td>
+                            </tr>
+                            <tr>
+                                <td class="html-example">Nested &lt;ul&gt;</td>
+                                <td class="markdown-example">- Item<br>&nbsp;&nbsp;- Nested</td>
+                                <td>Nested list (indented)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Links and Images</h3>
+                <div class="comparison-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>HTML</th>
+                                <th>Markdown</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="html-example">&lt;a href="url"&gt;Text&lt;/a&gt;</td>
+                                <td class="markdown-example">[Text](url)</td>
+                                <td>Hyperlink</td>
+                            </tr>
+                            <tr>
+                                <td class="html-example">&lt;img src="url" alt="text"&gt;</td>
+                                <td class="markdown-example">![text](url)</td>
+                                <td>Image</td>
+                            </tr>
+                            <tr>
+                                <td class="html-example">&lt;a href="url" title="tip"&gt;Text&lt;/a&gt;</td>
+                                <td class="markdown-example">[Text](url "tip")</td>
+                                <td>Link with title</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Code Blocks</h3>
+                <div class="comparison-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>HTML</th>
+                                <th>Markdown</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="html-example">&lt;pre&gt;&lt;code&gt;...&lt;/code&gt;&lt;/pre&gt;</td>
+                                <td class="markdown-example">```<br>...<br>```</td>
+                                <td>Fenced code block</td>
+                            </tr>
+                            <tr>
+                                <td class="html-example">&lt;pre&gt;&lt;code class="lang"&gt;...&lt;/code&gt;&lt;/pre&gt;</td>
+                                <td class="markdown-example">```lang<br>...<br>```</td>
+                                <td>Code block with language</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Tables</h3>
+                <div class="comparison-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>HTML</th>
+                                <th>Markdown</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="html-example">&lt;table&gt;...&lt;/table&gt;</td>
+                                <td class="markdown-example">| Header |<br>|--------|<br>| Cell   |</td>
+                                <td>Markdown table</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Configuration -->
+            <section id="configuration" class="docs-section">
+                <h2>Configuration</h2>
+                <p>The converter supports various configuration options to customize the output format:</p>
+
+                <div class="config-grid">
+                    <div class="config-card">
+                        <h4 class="config-title">Heading Style</h4>
+                        <p class="config-description">Choose between ATX (#) or Setext (===) heading formats.</p>
+                        <ul class="config-options">
+                            <li><code>headingStyle: 'atx'</code> - Uses # symbols (default)</li>
+                            <li><code>headingStyle: 'setext'</code> - Uses underlines for H1/H2</li>
+                        </ul>
+                    </div>
+
+                    <div class="config-card">
+                        <h4 class="config-title">Code Block Style</h4>
+                        <p class="config-description">Control how code blocks are formatted.</p>
+                        <ul class="config-options">
+                            <li><code>codeBlockStyle: 'fenced'</code> - Uses ``` (default)</li>
+                            <li><code>codeBlockStyle: 'indented'</code> - Uses 4-space indentation</li>
+                        </ul>
+                    </div>
+
+                    <div class="config-card">
+                        <h4 class="config-title">Link Style</h4>
+                        <p class="config-description">Configure how links are formatted.</p>
+                        <ul class="config-options">
+                            <li><code>linkStyle: 'inlined'</code> - Inline format [text](url)</li>
+                            <li><code>linkStyle: 'referenced'</code> - Reference format [text][1]</li>
+                        </ul>
+                    </div>
+
+                    <div class="config-card">
+                        <h4 class="config-title">List Markers</h4>
+                        <p class="config-description">Choose unordered list bullet markers.</p>
+                        <ul class="config-options">
+                            <li><code>bulletListMarker: '-'</code> - Dash (default)</li>
+                            <li><code>bulletListMarker: '*'</code> - Asterisk</li>
+                            <li><code>bulletListMarker: '+'</code> - Plus sign</li>
+                        </ul>
+                    </div>
+
+                    <div class="config-card">
+                        <h4 class="config-title">Emphasis Delimiters</h4>
+                        <p class="config-description">Control emphasis and strong text formatting.</p>
+                        <ul class="config-options">
+                            <li><code>emDelimiter: '_'</code> - Underscore for emphasis</li>
+                            <li><code>strongDelimiter: '**'</code> - Double asterisk for strong</li>
+                        </ul>
+                    </div>
+
+                    <div class="config-card">
+                        <h4 class="config-title">Fence Style</h4>
+                        <p class="config-description">Choose code block fence characters.</p>
+                        <ul class="config-options">
+                            <li><code>fence: '```'</code> - Backticks (default)</li>
+                            <li><code>fence: '~~~'</code> - Tildes</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Configuration Example</h3>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-language">JavaScript</span>
+                        <button class="copy-button" onclick="copyCode(this)">Copy</button>
+                    </div>
+                    <div class="code-content">
+const options = {
+  headingStyle: 'atx',
+  codeBlockStyle: 'fenced',
+  linkStyle: 'inlined',
+  bulletListMarker: '-',
+  strongDelimiter: '**',
+  emDelimiter: '_',
+  fence: '```'
+};
+
+const turndownService = new TurndownService(options);
+const markdown = turndownService.turndown(htmlContent);
+                    </div>
+                </div>
+            </section>
+
+            <!-- Advanced Usage -->
+            <section id="advanced-usage" class="docs-section">
+                <h2>Advanced Usage</h2>
+                <p>For more complex conversion scenarios, you can extend the converter with custom rules:</p>
+
+                <h3>Custom Rules</h3>
+                <p>Add custom conversion rules for specific HTML elements:</p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-language">JavaScript</span>
+                        <button class="copy-button" onclick="copyCode(this)">Copy</button>
+                    </div>
+                    <div class="code-content">
+// Add a custom rule for strikethrough
+turndownService.addRule('strikethrough', {
+  filter: ['del', 's', 'strike'],
+  replacement: function (content) {
+    return '~~' + content + '~~';
+  }
+});
+
+// Add a rule to keep certain elements as HTML
+turndownService.keep(['iframe', 'video']);
+
+// Add a rule to remove elements
+turndownService.remove(['script', 'style']);
+                    </div>
+                </div>
+
+                <h3>Plugin System</h3>
+                <p>Extend functionality with plugins:</p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-language">JavaScript</span>
+                        <button class="copy-button" onclick="copyCode(this)">Copy</button>
+                    </div>
+                    <div class="code-content">
+// Use GitHub Flavored Markdown plugin
+turndownService.use(require('turndown-plugin-gfm').gfm);
+
+// Use table plugin for better table support
+turndownService.use(require('turndown-plugin-gfm').tables);
+                    </div>
+                </div>
+
+                <div class="alert alert-warning">
+                    <strong>Important:</strong> When using custom rules, the order of execution matters. Rules are processed in the order they're added.
+                </div>
+            </section>
+
+            <!-- Best Practices -->
+            <section id="best-practices" class="docs-section">
+                <h2>Best Practices</h2>
+                <p>Follow these guidelines for optimal conversion results:</p>
+
+                <h3>Input Preparation</h3>
+                <ul>
+                    <li><strong>Use semantic HTML:</strong> Properly structured HTML yields better Markdown output</li>
+                    <li><strong>Clean up markup:</strong> Remove unnecessary divs, spans, and inline styles</li>
+                    <li><strong>Validate HTML:</strong> Ensure your HTML is well-formed and valid</li>
+                    <li><strong>Test with samples:</strong> Try different HTML structures to understand conversion behavior</li>
+                </ul>
+
+                <h3>Conversion Strategy</h3>
+                <ul>
+                    <li><strong>Start simple:</strong> Begin with basic HTML and gradually add complexity</li>
+                    <li><strong>Test thoroughly:</strong> Verify all elements convert as expected</li>
+                    <li><strong>Handle edge cases:</strong> Pay attention to nested elements and complex structures</li>
+                    <li><strong>Review output:</strong> Always manually check the converted Markdown</li>
+                </ul>
+
+                <h3>Performance Tips</h3>
+                <ul>
+                    <li><strong>Batch processing:</strong> Convert multiple documents in batches for efficiency</li>
+                    <li><strong>Cache results:</strong> Store converted content to avoid reprocessing</li>
+                    <li><strong>Optimize images:</strong> Handle large image collections separately</li>
+                    <li><strong>Monitor memory:</strong> Be mindful of memory usage with large documents</li>
+                </ul>
+
+                <div class="alert alert-success">
+                    <strong>Pro Tip:</strong> Use the examples page to test complex conversion scenarios and understand how different HTML structures are handled.
+                </div>
+            </section>
+
+            <!-- Troubleshooting -->
+            <section id="troubleshooting" class="docs-section">
+                <h2>Troubleshooting</h2>
+                <p>Common issues and their solutions:</p>
+
+                <h3>Conversion Issues</h3>
+                <div class="config-grid">
+                    <div class="config-card">
+                        <h4 class="config-title">Missing Elements</h4>
+                        <p class="config-description">Some HTML elements not appearing in output</p>
+                        <ul class="config-options">
+                            <li>Check if elements are supported</li>
+                            <li>Verify custom rules aren't filtering them</li>
+                            <li>Ensure proper HTML structure</li>
+                        </ul>
+                    </div>
+
+                    <div class="config-card">
+                        <h4 class="config-title">Formatting Problems</h4>
+                        <p class="config-description">Incorrect or unexpected formatting</p>
+                        <ul class="config-options">
+                            <li>Review configuration options</li>
+                            <li>Check for conflicting custom rules</li>
+                            <li>Validate input HTML</li>
+                        </ul>
+                    </div>
+
+                    <div class="config-card">
+                        <h4 class="config-title">Performance Issues</h4>
+                        <p class="config-description">Slow conversion or high memory usage</p>
+                        <ul class="config-options">
+                            <li>Process large documents in chunks</li>
+                            <li>Optimize custom rules</li>
+                            <li>Clear browser cache</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Common Solutions</h3>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-language">JavaScript</span>
+                        <button class="copy-button" onclick="copyCode(this)">Copy</button>
+                    </div>
+                    <div class="code-content">
+// Handle problematic elements
+turndownService.addRule('preserveDivs', {
+  filter: 'div',
+  replacement: function (content, node) {
+    return content; // Keep content but remove div tags
+  }
+});
+
+// Fix table conversion issues
+turndownService.addRule('tableCells', {
+  filter: ['td', 'th'],
+  replacement: function (content, node) {
+    return content.trim();
+  }
+});
+
+// Handle custom attributes
+turndownService.addRule('dataAttributes', {
+  filter: function (node) {
+    return node.hasAttribute('data-special');
+  },
+  replacement: function (content, node) {
+    return `<!-- ${node.getAttribute('data-special')} -->${content}`;
+  }
+});
+                    </div>
+                </div>
+            </section>
+
+            <!-- API Reference -->
+            <section id="api-reference" class="docs-section">
+                <h2>API Reference</h2>
+                <p>Complete reference for the TurndownService API:</p>
+
+                <h3>Constructor</h3>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-language">JavaScript</span>
+                        <button class="copy-button" onclick="copyCode(this)">Copy</button>
+                    </div>
+                    <div class="code-content">
+new TurndownService(options)
+
+// Options object (all optional)
+const options = {
+  headingStyle: 'atx',        // 'atx' or 'setext'
+  codeBlockStyle: 'fenced',   // 'fenced' or 'indented'
+  linkStyle: 'inlined',       // 'inlined' or 'referenced'
+  bulletListMarker: '-',      // '-', '*', or '+'
+  strongDelimiter: '**',      // '**' or '__'
+  emDelimiter: '_',           // '_' or '*'
+  fence: '```'                // '```' or '~~~'
+};
+                    </div>
+                </div>
+
+                <h3>Methods</h3>
+                <div class="config-grid">
+                    <div class="config-card">
+                        <h4 class="config-title">turndown(html)</h4>
+                        <p class="config-description">Converts HTML string to Markdown</p>
+                        <ul class="config-options">
+                            <li>Returns: Markdown string</li>
+                            <li>Parameter: HTML string or DOM node</li>
+                        </ul>
+                    </div>
+
+                    <div class="config-card">
+                        <h4 class="config-title">addRule(name, rule)</h4>
+                        <p class="config-description">Adds custom conversion rule</p>
+                        <ul class="config-options">
+                            <li>name: Rule identifier</li>
+                            <li>rule: Rule definition object</li>
+                        </ul>
+                    </div>
+
+                    <div class="config-card">
+                        <h4 class="config-title">keep(filter)</h4>
+                        <p class="config-description">Preserves HTML elements</p>
+                        <ul class="config-options">
+                            <li>filter: Tag name, array, or function</li>
+                        </ul>
+                    </div>
+
+                    <div class="config-card">
+                        <h4 class="config-title">remove(filter)</h4>
+                        <p class="config-description">Removes HTML elements</p>
+                        <ul class="config-options">
+                            <li>filter: Tag name, array, or function</li>
+                        </ul>
+                    </div>
+
+                    <div class="config-card">
+                        <h4 class="config-title">use(plugin)</h4>
+                        <p class="config-description">Applies plugin</p>
+                        <ul class="config-options">
+                            <li>plugin: Plugin function or array</li>
+                        </ul>
+                    </div>
+
+                    <div class="config-card">
+                        <h4 class="config-title">escape(markdown)</h4>
+                        <p class="config-description">Escapes Markdown syntax</p>
+                        <ul class="config-options">
+                            <li>Returns: Escaped string</li>
+                            <li>Parameter: Markdown string</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="alert alert-info">
+                    <strong>Note:</strong> For complete API documentation, visit the official <a href="https://github.com/mixmark-io/turndown" target="_blank" style="color: var(--accent-primary);">Turndown.js GitHub repository</a>.
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p>&copy; 2024 HTML to Markdown Converter. Built with modern web technologies for developers and content creators.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Copy code functionality
+        function copyCode(button) {
+            const codeBlock = button.closest('.code-block').querySelector('.code-content');
+            const text = codeBlock.textContent;
+            
+            navigator.clipboard.writeText(text).then(() => {
+                const originalText = button.textContent;
+                button.textContent = 'Copied!';
+                button.style.color = 'var(--success-color)';
+                
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.style.color = 'var(--accent-primary)';
+                }, 2000);
+            });
+        }
+
+        // Smooth scrolling for sidebar links
+        document.querySelectorAll('.sidebar-nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Update active state
+                document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Smooth scroll to section
+                const targetId = this.getAttribute('href').substring(1);
+                const targetSection = document.getElementById(targetId);
+                
+                if (targetSection) {
+                    targetSection.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Update active sidebar link on scroll
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('.docs-section');
+            const scrollPos = window.scrollY + 100;
+            
+            sections.forEach(section => {
+                const top = section.offsetTop;
+                const height = section.offsetHeight;
+                const id = section.getAttribute('id');
+                
+                if (scrollPos >= top && scrollPos < top + height) {
+                    document.querySelectorAll('.sidebar-nav a').forEach(a => {
+                        a.classList.remove('active');
+                        if (a.getAttribute('href') === '#' + id) {
+                            a.classList.add('active');
+                        }
+                    });
+                }
+            });
+        });
+
+        // Initialize animations
+        document.addEventListener('DOMContentLoaded', function() {
+            anime({
+                targets: '.fade-in-up',
+                opacity: [0, 1],
+                translateY: [30, 0],
+                duration: 800,
+                delay: anime.stagger(200),
+                easing: 'easeOutQuart'
+            });
+
+            // Animate table rows
+            anime({
+                targets: '.comparison-table tr',
+                opacity: [0, 1],
+                translateX: [-20, 0],
+                duration: 600,
+                delay: anime.stagger(100, {start: 500}),
+                easing: 'easeOutQuart'
+            });
+        });
+    </script>
+</body>
+</html>
